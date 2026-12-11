@@ -1,20 +1,17 @@
 ---
 layout: default
 ---
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      processEscapes: true
-    },
-    
-  });
-</script>
 <style>ol.bibliography li { list-style: none }</style>
-    
-<script type="text/javascript"
-        src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/vendor/katex/katex.min.css">
+<script defer src="{{ site.baseurl }}/assets/vendor/katex/katex.min.js"></script>
+<script defer src="{{ site.baseurl }}/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/math.js"></script>
+{% if page.interactive_math %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/interactive-math.css">
+<script type="application/json" id="annot-definitions">{{ page.annotations | jsonify | replace: "<", "\u003c" }}</script>
+<script defer src="{{ site.baseurl }}/assets/js/interactive-math.js"></script>
+{% endif %}
 <article>
   <h1>{{ page.title }}</h1>
   <div class="horizontal-layout">
@@ -24,13 +21,6 @@ layout: default
       Last updated on {{ page.last_modified_at | date: "%B %-d, %Y" }}
       {% endif %}
     </time>
-    <span>
-      <em id="pv" class="pageviews">
-        <i class="fa-duotone fa-circle-dot"></i>
-        <img style="width: inherit;" src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fsimonesamuele.com%2F{{ page.url }}&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=visited&edge_flat=false" alt="Hits" />
-      </em> 
-      <img />
-    </span>
 </div>
 
   

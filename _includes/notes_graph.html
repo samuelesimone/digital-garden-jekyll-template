@@ -13,7 +13,13 @@
   .text text {
     cursor: pointer;
     fill: #333;
-    text-shadow: -1px -1px 0 #fafafabb, 1px -1px 0 #fafafabb, -1px 1px 0 #fafafabb, 1px 1px 0 #fafafabb;
+    /* Light halo behind labels. Drawn as an SVG stroke painted under the
+       fill rather than with CSS text-shadow, which Safari renders badly on
+       SVG text (it left a stray bold copy of a label in the graph). */
+    stroke: #fafafabb;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   .nodes [active],

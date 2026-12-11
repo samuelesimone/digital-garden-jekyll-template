@@ -1,0 +1,82 @@
+/* Interactive math annotations: see assets/js/interactive-math.js */
+
+.annot {
+  --annot-color: #e5e7eb;
+  --annot-ink: color-mix(in srgb, var(--annot-color) 55%, #111827);
+  background-color: color-mix(in srgb, var(--annot-color) 55%, transparent);
+  /* Underline as a non-colour cue; box-shadow avoids shifting KaTeX layout */
+  box-shadow: inset 0 -0.12em 0 0 var(--annot-ink);
+  border-radius: 0.2em;
+  cursor: help;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.annot-text {
+  padding: 0 0.15em;
+}
+
+/* In formulas, KaTeX's annotated span is inline, so its box is only one text
+   line tall: tall content (a sum with limits, a fraction) overflows it and the
+   background/underline cut through the middle of the symbol. inline-block
+   makes the box wrap the whole sub-expression; its baseline is the content's
+   baseline, so the formula's alignment is unchanged. */
+.katex .annot {
+  display: inline-block;
+  /* breathing room: underline clear of lower limits, neighbours not touching */
+  padding-bottom: 0.1em;
+  margin: 0 0.04em;
+}
+
+.annot.annot-active {
+  background-color: var(--annot-color);
+  box-shadow: inset 0 -0.12em 0 0 var(--annot-ink), 0 0 0 2px var(--annot-ink);
+}
+
+.annot:focus {
+  outline: none;
+}
+.annot:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+/* Visible hint to the author that an id has no definition */
+.annot-missing {
+  text-decoration: underline wavy #dc2626;
+}
+
+.annot-tooltip {
+  --annot-color: #e5e7eb;
+  position: fixed;
+  z-index: 1000;
+  max-width: min(22rem, calc(100vw - 16px));
+  padding: 0.6rem 0.8rem;
+  background: #fff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid var(--annot-color);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.annot-tooltip[hidden] {
+  display: none;
+}
+.annot-tooltip strong {
+  display: block;
+}
+.annot-tooltip p {
+  margin: 0.25rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annot { transition: none; }
+}
+
+/* Windows high-contrast mode: colours are overridden, keep a visible state */
+@media (forced-colors: active) {
+  .annot { box-shadow: none; text-decoration: underline dotted; }
+  .annot.annot-active { outline: 2px solid Highlight; }
+  .annot-tooltip { border: 2px solid CanvasText; }
+}

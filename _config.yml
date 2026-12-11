@@ -1,6 +1,6 @@
 title:               Samuele Simone 
 include:             ['_pages']
-exclude:             ['_includes/notes_graph.json']
+exclude:             ['_includes/notes_graph.json', 'docs', 'IMPLEMENTATION_PLAN.md']
 # You may need to change the base URL depending on your deploy configuration.
 baseurl:             ''
 
